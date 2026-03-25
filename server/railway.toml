@@ -1,3 +1,6 @@
+# Railway Service Config
+# In the Railway dashboard, set Root Directory = "server" for this service.
+
 [build]
 buildCommand = "npm run build"
 

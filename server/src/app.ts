@@ -6,7 +6,9 @@ import { searchFollowupRouter } from './routes/searchFollowup';
 export function createApp() {
   const app = express();
 
-  app.use(cors());
+  app.use(cors({
+    origin: process.env.CORS_ALLOWED_ORIGIN ?? 'http://localhost:3000',
+  }));
   app.use(express.json());
 
   app.get('/health', (_req, res) => {
