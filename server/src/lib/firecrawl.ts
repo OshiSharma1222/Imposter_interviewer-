@@ -5,6 +5,16 @@ export interface FirecrawlResult {
   description: string;
 }
 
+interface FirecrawlSearchResponse {
+  success: boolean;
+  data?: Array<{
+    url?: string;
+    title?: string;
+    markdown?: string;
+    description?: string;
+  }>;
+}
+
 export async function searchWeb(
   query: string,
   limit: number = 3
@@ -29,8 +39,8 @@ export async function searchWeb(
     throw new Error(`Firecrawl API error: ${response.status}`);
   }
 
-  const data = await response.json() as { data?: any[] };
-  const results: FirecrawlResult[] = (data.data ?? []).map((item: any) => ({
+  const data = await response.json() as FirecrawlSearchResponse;
+  const results: FirecrawlResult[] = (data.data ?? []).map((item) => ({
     url: item.url ?? '',
     title: item.title ?? '',
     markdown: item.markdown ?? item.description ?? '',
