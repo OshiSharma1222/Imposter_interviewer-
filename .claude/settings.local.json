@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(export PATH=\"/c/Program Files/nodejs:$PATH\")",
+      "Bash(node \"../node_modules/.bin/jest\" tests/firecrawl.test.ts --no-coverage)"
+    ]
+  }
+}
